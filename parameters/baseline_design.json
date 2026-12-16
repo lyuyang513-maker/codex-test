@@ -1,0 +1,79 @@
+{
+  "status": "文献方法下的自算教学示例；未建模，未仿真，未确认实验室参数",
+  "method_source": "UNIFI Reference Design Tutorial (2025), §2.2与§3；DOI 10.2172/2583465",
+  "inputs": {
+    "S_VA": 1000.0,
+    "U_LL_RMS_V": 120.0,
+    "f_Hz": 50.0,
+    "Vdc_V": 250.0,
+    "fsw_Hz": 20000.0,
+    "L_H_per_phase": 0.003,
+    "R_ohm_per_phase": 0.2,
+    "C_F_per_phase": 5e-06,
+    "current_crossover_Hz": 500.0,
+    "voltage_design_crossover_Hz": 50.0,
+    "power_LPF_Hz": 5.0
+  },
+  "rated_quantities": {
+    "U_phase_RMS_V": 69.2820323027551,
+    "E_phase_peak_V": 97.97958971132714,
+    "I_RMS_A": 4.811252243246882,
+    "I_peak_A": 6.804138174397718,
+    "Zbase_ohm": 14.4
+  },
+  "filter_checks": {
+    "f_LC_Hz": 1299.4946687227934,
+    "capacitor_Q_abs_var": 22.61946710584651,
+    "capacitor_Q_fraction": 0.02261946710584651,
+    "C_max_for_5pct_Q_F": 1.1052426603603842e-05,
+    "delta_I_peak_to_peak_estimate_A": 1.0416666666666667,
+    "ripple_to_rated_peak_fraction": 0.15309310892394862,
+    "L_min_for_20pct_rated_peak_ripple_H": 0.0022963966338592295,
+    "SPWM_nominal_modulation": 0.7838367176906171
+  },
+  "PI_SI": {
+    "Kpi_V_per_A": 9.42477796076938,
+    "Kii_V_per_A_s": 628.3185307179587,
+    "Kpv_A_per_V": 0.0015707963267948967,
+    "Kiv_A_per_V_s": 0.0493480220054468
+  },
+  "droop_SI": {
+    "mf_Hz_per_W": 0.0005,
+    "mw_rad_per_s_per_W": 0.0031415926535897933,
+    "nE_Vpeak_per_var": 0.0048989794855663574,
+    "P0_W": 0,
+    "Q0_var": 0
+  },
+  "power_LPF_tau_s": 0.03183098861837907,
+  "nominal_loads": {
+    "R_for_500W_ohm_per_phase": 28.8,
+    "R_for_1000W_ohm_per_phase": 14.4,
+    "RL_for_800W_300var_R_ohm": 15.780821917808218,
+    "RL_for_800W_300var_L_H": 0.018836968607040764
+  },
+  "reduced_model_check": {
+    "assumptions": "连续解耦单轴；电流环wi/(s+wi)；无采样延时、饱和、网侧动态",
+    "voltage_loop_phase_margin_deg": 78.57881372500071,
+    "roots_real_imag_per_s": [
+      [
+        -2792.0848768625647,
+        0.0
+      ],
+      [
+        -314.1592653589792,
+        0.0
+      ],
+      [
+        -35.34851136824941,
+        0.0
+      ]
+    ],
+    "is_hurwitz_for_reduced_model": true,
+    "excluded_claim": "不能证明完整LC/PWM/离散/下垂系统稳定，也不能验证开关纹波"
+  },
+  "delay_example": {
+    "assumed_delay_s": 7.5e-05,
+    "phase_lag_at_current_crossover_deg": 13.499999999999998,
+    "note": "仅示例估计，实际采样/PWM更新/滤波延时需依据实现测定"
+  }
+}
